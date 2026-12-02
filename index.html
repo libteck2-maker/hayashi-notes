@@ -485,6 +485,7 @@ async function openVideo(vid){
   const [tr, media] = await Promise.all([loadTranscript(vid), loadMedia(vid)]);
   const ns = notesOf(vid), ps = pairsOf(vid);
   const segs = tr ? (tr.segments || []) : null;
+  const trNone = !!(tr && tr.source === 'none');
   el.innerHTML = `
     <button class="small ghost" id="backToList">← 一覧へ</button>
     <div class="card">
@@ -528,7 +529,7 @@ async function openVideo(vid){
       <details class="shiryo" id="shiryoBox">
         <summary>文字起こしを開く（感想を書く前は開かなくて大丈夫です）</summary>
         <div id="transcriptBody" style="margin-top:8px">
-          ${segs ? (segs.length? '' : '<p class="muted">文字起こしは空でした。</p>') : '<p class="muted">まだ用意できていません。裏で取得を試みます。</p>'}
+          ${trNone ? '<p class="muted">この動画には字幕（文字起こし）がありません。</p>' : (segs ? (segs.length? '' : '<p class="muted">文字起こしは空でした。</p>') : '<p class="muted">まだ用意できていません。裏で取得を試みます。</p>')}
         </div>
         ${segs && segs.length ? '<p class="muted">行をタップすると、その一言が対決欄に入ります。</p>' : ''}
         <label class="flabel">手で貼る（YouTubeの「文字起こしを表示」から）</label>
