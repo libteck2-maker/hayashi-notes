@@ -314,9 +314,26 @@ function renderHome(){
     </div>
     ${nextCard(nb,'bird and insect')}
     ${nextCard(nh,'林')}
-    <p class="muted" style="text-align:center">見る順番は古い順。感想は1本につき何回でも残せます。</p>`;
+    <p class="muted" style="text-align:center">見る順番は古い順。感想は1本につき何回でも残せます。</p>
+    <div class="card">
+      <h3 class="serif" style="margin:2px 0 6px">合言葉を変更</h3>
+      <p class="muted" style="margin:0 0 8px">新しい合言葉を保存すると、次に開く時からそれで入ります。</p>
+      <input type="password" id="newPwInput" autocomplete="new-password" placeholder="新しい合言葉（6文字以上）">
+      <button class="primary" id="changePwBtn" style="width:100%; margin-top:8px">合言葉を保存</button>
+    </div>`;
   el.querySelectorAll('[data-open-video]').forEach(c=> c.addEventListener('click', ()=>openVideo(c.dataset.openVideo)));
   el.querySelectorAll('[data-nav-go]').forEach(c=> c.addEventListener('click', ()=>showView(c.dataset.navGo)));
+  const cpw = document.getElementById('changePwBtn');
+  if(cpw) cpw.addEventListener('click', async ()=>{
+    const v = document.getElementById('newPwInput').value;
+    if(!v || v.length < 6){ toast('合言葉は6文字以上にしてください'); return; }
+    cpw.disabled = true; cpw.textContent = '保存しています…';
+    const { error } = await sb.auth.updateUser({ password: v });
+    cpw.disabled = false; cpw.textContent = '合言葉を保存';
+    if(error){ toast('変更できませんでした。開き直してから試してください'); return; }
+    document.getElementById('newPwInput').value = '';
+    toast('合言葉を変更しました');
+  });
 }
 
 /* ---------- list ---------- */
