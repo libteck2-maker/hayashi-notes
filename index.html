@@ -705,6 +705,7 @@ function postSourceCat(p){
   if(s.indexOf('関所')===0) return { key:'sekisho', label:'関所の解体', detail:s };
   if(s.indexOf('ありさとの会議')===0) return { key:'kaigi', label:'ありさとの会議', detail:s };
   if(s.indexOf('モコとの会話')===0) return { key:'moko', label:'モコとの会話', detail:s };
+  if(s.indexOf('X：')===0) return { key:'xpost', label:'Xのポスト', detail:s };
   return { key:'insight', label:'工房の気づき', detail:'' };
 }
 function postDate(p){
@@ -940,7 +941,7 @@ function renderPostsManage(){
 
 
 /* ---------- ポスト工房：ドット絵パック版（2026-11-28） ---------- */
-const WS_GENRES = [['all','すべて','#5ce1a6'],['rel','関係','#ff7ab6'],['work','仕事・狩り','#ff8a2b'],['money','お金','#ffd23f'],['photo','写真','#43d9ff'],['post','発信','#a77bff']];
+const WS_GENRES = [['all','すべて','#5ce1a6'],['rel','関係','#ff7ab6'],['work','仕事・狩り','#ff8a2b'],['money','お金','#ffd23f'],['photo','写真','#43d9ff'],['post','発信','#a77bff'],['lunch','今日のお昼','#ff9f43']];
 const WS_HOLD_MS = 750;
 const WS_REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const WS_SPARK_COLORS = ['#ffd23f','#ff5a3c','#5ce1a6','#43d9ff','#ff7ab6','#fff6dc'];
