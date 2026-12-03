@@ -705,7 +705,12 @@ function postSourceCat(p){
   if(s.indexOf('関所')===0) return { key:'sekisho', label:'関所の解体', detail:s };
   if(s.indexOf('ありさとの会議')===0) return { key:'kaigi', label:'ありさとの会議', detail:s };
   if(s.indexOf('モコとの会話')===0) return { key:'moko', label:'モコとの会話', detail:s };
-  if(s.indexOf('X：')===0) return { key:'xpost', label:'Xのポスト', detail:s };
+  if(s.indexOf('X：')===0){
+    let who = '';
+    const m = s.match(/^X：(.+?)（\d{4}-\d{2}-\d{2}）$/);
+    if(m) who = m[1].replace(/\s+@\S+$/, '');
+    return { key:'xpost', label: who ? 'Xのポスト（'+who+'）' : 'Xのポスト', detail:s };
+  }
   return { key:'insight', label:'工房の気づき', detail:'' };
 }
 function postDate(p){
